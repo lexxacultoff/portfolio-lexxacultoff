@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Lexxacultoff </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    .gallery-img { transition: all 0.4s ease; }
+    .gallery-img:hover { transform: scale(1.05); filter: brightness(0.85); }
+    .hero-bg { background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('images/photo1.jpg'); }
+  </style>
+</head>
+<body class="bg-zinc-950 text-white font-sans">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 w-full bg-black/80 backdrop-blur-md z-50 border-b border-zinc-800">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-light tracking-widest">lexxacultoff</h1>
+      <div class="flex gap-8 text-sm">
+        <a href="#accueil" class="hover:text-amber-400 transition">Accueil</a>
+        <a href="#galerie" class="hover:text-amber-400 transition">Galerie</a>
+        <a href="#apropos" class="hover:text-amber-400 transition">À propos</a>
+        <a href="#contact" class="hover:text-amber-400 transition">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="accueil" class="hero-bg h-screen bg-cover bg-center flex items-center justify-center text-center">
+    <div class="max-w-3xl px-6">
+      <h2 class="text-6xl md:text-7xl font-light tracking-wider mb-4">Photographie</h2>
+      <p class="text-xl md:text-2xl text-amber-100">Capturer l'instant, raconter une histoire</p>
+      <a href="#galerie" class="mt-10 inline-block px-8 py-4 border border-white/70 hover:bg-white hover:text-black transition rounded-full text-sm tracking-widest">VOIR LA GALERIE</a>
+    </div>
+  </section>
+
+  <!-- À propos -->
+  <section id="apropos" class="py-20 bg-zinc-900">
+    <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-4xl font-light mb-8">Bonjour, je suis <span class="text-amber-400">Ton Prénom</span></h2>
+        <p class="text-lg text-zinc-300 leading-relaxed">
+          Photographe amateur passionné par la lumière, les paysages, les portraits et les détails du quotidien. 
+          Chaque photo est une émotion capturée sur le vif.
+        </p>
+        <p class="mt-6 text-zinc-400">
+          Matériel : [ton appareil, ex: Canon EOS R50, Sony A7iii...]<br>
+          Inspirations : street photography, nature, architecture...
+        </p>
+      </div>
+      <div class="aspect-square bg-zinc-800 rounded-2xl overflow-hidden">
+        <img src="images/portrait.jpg" alt="Portrait" class="w-full h-full object-cover">
+      </div>
+    </div>
+  </section>
+
+  <!-- Galerie -->
+  <section id="galerie" class="py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-5xl font-light text-center mb-12">Galerie</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+        <!-- Les photos seront ajoutées ici par JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-20 bg-zinc-900">
+    <div class="max-w-2xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-light mb-8">Me contacter</h2>
+      <form class="space-y-6">
+        <input type="text" placeholder="Ton nom" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-6 py-4 focus:outline-none focus:border-amber-400">
+        <input type="email" placeholder="benaxelabdallah@gmail.com" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-6 py-4 focus:outline-none focus:border-amber-400">
+        <textarea placeholder="Ton message..." rows="6" class="w-full bg-ˆzinc-800 border border-zinc-700 rounded-xl px-6 py-4 focus:outline-none focus:border-amber-400"></textarea>
+        <button type="submit" class="w-full py-5 bg-amber-400 hover:bg-amber-500 text-black font-medium rounded-2xl transition">Envoyer le message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black py-8 text-center text-sm text-zinc-500">
+    © 2026 Lexxacultoff- Portfolio Photographie de sport et paysage 
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="hidden fixed inset-0 bg-black/95 z-[100] flex items-center justify-center">
+    <button onclick="closeLightbox()" class="absolute top-8 right-8 text-4xl text-white">&times;</button>
+    <img id="lightbox-img" src="" class="max-h-[90vh] max-w-[95%] rounded-xl shadow-2xl">
+  </div>
+
+  <script>
+    // Liste de tes photos (change les noms selon tes fichiers)
+    const photos = [
+      "images/photo1.jpg", "images/photo2.jpg", "images/photo3.jpg",
+      "images/photo4.jpg", "images/photo5.jpg", "images/photo6.jpg",
+      "images/photo7.jpg", "images/photo8.jpg", "images/photo9.jpg"
+    ];
+
+    const grid = document.getElementById('gallery-grid');
+    
+    photos.forEach((src, index) => {
+      const div = document.createElement('div');
+      div.className = "overflow-hidden rounded-2xl aspect-square cursor-pointer";
+      div.innerHTML = `<img src="${src}" alt="Photo ${index+1}" class="gallery-img w-full h-full object-cover">`;
+      div.onclick = () => openLightbox(src);
+      grid.appendChild(div);
+    });
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+    }
+
+    // Formulaire (simulation)
+    document.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert("Merci ! Ton message a bien été envoyé (simulation).");
+    });
+  </script>
+</body>
+</html>
